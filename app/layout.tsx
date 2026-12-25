@@ -3,6 +3,7 @@ import "./globals.css";
 import "./scroll.css";
 import "./photos.css";
 import "./responsive.css";
+import "./mobile-scrub.css";
 
 export const metadata: Metadata = {
   title: "MY EVERYTHING | A Letter From A Son To His Mother",
