@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 type Parts = { days: number; hours: number; minutes: number; seconds: number };
 function getTarget() {
   const now = new Date();
-  const year = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(now));
-  // Midnight at the start of December 26 in New Jersey (EST in December).
-  return new Date(`${year}-12-26T00:00:00-05:00`);
+  const year = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Lagos", year: "numeric" }).format(now));
+  // Midnight at the start of December 26 in Lagos (West Africa Time, UTC+1).
+  return new Date(`${year}-12-26T00:00:00+01:00`);
 }
 function remaining(): Parts {
   const difference = Math.max(0, getTarget().getTime() - Date.now());
@@ -15,5 +15,5 @@ function remaining(): Parts {
 export default function Countdown() {
   const [time, setTime] = useState<Parts | null>(null);
   useEffect(() => { setTime(remaining()); const id = window.setInterval(() => setTime(remaining()), 1000); return () => clearInterval(id); }, []);
-  return <section className="countdown" aria-label="Countdown to December 26, New Jersey time"><p>Until December 26 · New Jersey time</p><div>{(["days", "hours", "minutes", "seconds"] as const).map((unit) => <span key={unit}><strong>{String(time?.[unit] ?? 0).padStart(2, "0")}</strong><small>{unit}</small></span>)}</div></section>;
+  return <section className="countdown" aria-label="Countdown to December 26, Lagos time"><p>Until December 26 · Lagos time</p><div>{(["days", "hours", "minutes", "seconds"] as const).map((unit) => <span key={unit}><strong>{String(time?.[unit] ?? 0).padStart(2, "0")}</strong><small>{unit}</small></span>)}</div></section>;
 }
